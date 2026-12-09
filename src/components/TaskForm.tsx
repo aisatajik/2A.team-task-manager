@@ -18,7 +18,7 @@ export default function TaskForm({ initialTask, users, currentUser, isAdmin, onS
   const [priority, setPriority] = useState<Priority>(initialTask?.priority ?? 'medium');
   const [status, setStatus] = useState<Status>(initialTask?.status ?? 'todo');
   const [dueDate, setDueDate] = useState(initialTask?.dueDate ?? todayISO());
-  const [assigneeId, setAssigneeId] = useState(initialTask?.assigneeId || currentUser.id);
+  const [assigneeId, setAssigneeId] = useState(initialTask ? initialTask.assigneeId : currentUser.id);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
