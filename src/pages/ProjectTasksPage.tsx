@@ -66,7 +66,7 @@ export default function ProjectTasksPage() {
     <TaskFilters filters={filters} onChange={setFilters} users={users} />
     <p className="muted">{visible.length.toLocaleString('fa-IR')} از {projectTasks.length.toLocaleString('fa-IR')} تسک نمایش داده می‌شود.</p>
     <div className="card table-wrap"><table className="table">
-      <thead><tr><th>عنوان و توضیحات</th><th>اولویت</th><th>وضعیت</th><th>مسئول</th><th>مهلت</th><th>عملیات</th></tr></thead>
+      <thead><tr><th scope="col">عنوان و توضیحات</th><th scope="col">اولویت</th><th scope="col">وضعیت</th><th scope="col">مسئول</th><th scope="col">مهلت</th><th scope="col">عملیات</th></tr></thead>
       <tbody>{visible.length === 0 ? <tr><td colSpan={6} className="muted empty-cell">تسکی مطابق این شرایط پیدا نشد.</td></tr> : visible.map((task) => <tr key={task.id}>
         <td><strong>{task.title}</strong>{task.description && <small className="task-description">{task.description}</small>}</td>
         <td><span className={'badge badge-' + task.priority}>{priorityLabels[task.priority]}</span></td>
