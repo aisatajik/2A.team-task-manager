@@ -68,3 +68,34 @@ input:focus,select:focus,textarea:focus{border-color:#D4A853;box-shadow:0 0 0 3p
 .auth-card:before{color:#14213D;background:rgba(212,168,83,.16)}
 .badge-you{background:rgba(212,168,83,.2);color:#785719}
 :focus-visible{outline:3px solid rgba(212,168,83,.42);outline-offset:3px}
+
+
+/* Mobile navbar final palette corrections */
+header.navbar .navbar-inner .avatar{
+  background:linear-gradient(145deg,#263B61 0%,#14213D 100%) !important;
+  color:#fff !important;
+  box-shadow:0 6px 16px rgba(20,33,61,.2) !important;
+}
+header.navbar .navbar-inner .navbar-user > .btn.btn-ghost{
+  background:#fff !important;
+  color:#14213D !important;
+  border:1px solid rgba(20,33,61,.24) !important;
+}
+header.navbar .navbar-inner .navbar-user > .btn.btn-ghost:hover{
+  background:rgba(212,168,83,.14) !important;
+  border-color:#D4A853 !important;
+}
+header.navbar .navbar-inner .nav-links a.active,
+header.navbar .navbar-inner .nav-links a.active:hover{
+  background:#14213D !important;
+  color:#fff !important;
+  box-shadow:0 5px 14px rgba(20,33,61,.14);
+}
+header.navbar .navbar-inner .nav-links a.active:after{
+  background:#D4A853 !important;
+  height:3px;
+  bottom:0;
+}
+@media(max-width:560px){
+  header.navbar .navbar-inner .nav-links a.active{border-radius:13px}
+}
