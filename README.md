@@ -1,75 +1,61 @@
-# React + TypeScript + Vite
+<div dir="rtl">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# مدیریت وظایف تیمی
 
-Currently, two official plugins are available:
+اپلیکیشن تحت وب برای مدیریت پروژه‌ها و وظایف اعضای تیم، ساخته‌شده با **React**، **TypeScript** و **Vite**. داده‌های نسخه‌ی آموزشی در localStorage مرورگر ذخیره می‌شوند.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## امکانات
 
-## React Compiler
+- ثبت‌نام، ورود و خروج از حساب
+- نقش‌های مدیر و عضو عادی و محدودکردن عملیات مدیریتی در رابط کاربری
+- ساخت، ویرایش، مشاهده و حذف پروژه‌ها
+- افزودن، ویرایش، حذف و تغییر وضعیت تسک‌ها
+- تعیین مسئول، اولویت و تاریخ سررسید هر تسک
+- جستجوی پروژه‌ها و تسک‌ها
+- فیلتر تسک‌ها بر اساس وضعیت، اولویت، مسئول و بازه‌ی سررسید
+- شمارش تسک‌ها بر اساس وضعیت
+- یادآوری تسک‌های نزدیک به مهلت و عقب‌افتاده با پیام‌های Toast
+- طراحی واکنش‌گرا برای نمایش در صفحه‌های کوچک
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## فناوری‌ها
 
-## Expanding the ESLint configuration
+- React و React Router برای رابط کاربری و مسیریابی
+- TypeScript برای تایپ‌گذاری
+- Vite برای محیط توسعه و build
+- Context API برای مدیریت نشست کاربر و پیام‌ها
+- localStorage و sessionStorage برای ذخیره‌ی محلی اطلاعات و جلوگیری از تکرار یادآوری
+- CSS برای طراحی رابط کاربری
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## اجرا
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/aisatajik/2A.team-task-manager.git
+cd 2A.team-task-manager
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+برای بررسی build:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
 ```
+
+اولین حساب ثبت‌نام‌شده در مرورگر به‌عنوان مدیر ساخته می‌شود. حساب‌های بعدی عضو عادی هستند.
+
+## ساختار بخش‌های اصلی
+
+- `src/context/AuthContext.tsx`: مدیریت نشست و ورود کاربران
+- `src/services/userService.ts`: عملیات مربوط به اعضای تیم
+- `src/services/projectService.ts`: عملیات CRUD پروژه‌ها
+- `src/services/taskService.ts`: عملیات CRUD تسک‌ها
+- `src/components/ProjectForm.tsx` و `TaskForm.tsx`: فرم‌های پروژه و تسک
+- `src/utils/taskFilters.ts`: منطق جستجو و فیلتر تسک‌ها
+- `src/utils/dueSoon.ts` و `src/hooks/useDueSoon.ts`: محاسبه و پیگیری موعد تسک‌ها
+- `src/components/ProtectedRoute.tsx`: محافظت از صفحات نیازمند ورود
+
+## محدودیت‌های نسخه‌ی آموزشی
+
+این پروژه backend و دیتابیس سرور ندارد؛ اطلاعات فقط در مرورگر همان دستگاه ذخیره می‌شوند و بین دستگاه‌ها همگام‌سازی نمی‌شوند. رمز عبور در این نسخه به‌صورت ساده در localStorage ذخیره می‌شود؛ بنابراین این پیاده‌سازی برای اطلاعات واقعی یا استفاده‌ی production امن نیست. برای انتشار واقعی باید احراز هویت و مجوزها در backend پیاده‌سازی و رمزها به‌صورت امن hash شوند.
+
+</div>
